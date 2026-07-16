@@ -1,0 +1,593 @@
+/* ============================================================
+   LANDING.CSS – CHỈ ÁP DỤNG CHO TRANG CHỦ (có wrapper .landing-page)
+   ============================================================ */
+
+/* ---- Navbar ---- */
+.landing-page .navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    background: rgba(255,255,255,0.95);
+    backdrop-filter: blur(10px);
+    z-index: 1000;
+    transition: all 0.3s ease;
+    border-bottom: 1px solid transparent;
+}
+.landing-page .navbar.scrolled {
+    border-bottom-color: var(--border);
+    box-shadow: var(--shadow-md);
+}
+.landing-page .nav-container {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 70px;
+}
+.landing-page .logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 20px;
+    font-weight: 800;
+    color: var(--primary);
+}
+.landing-page .logo i {
+    font-size: 24px;
+}
+.landing-page .nav-menu {
+    display: flex;
+    gap: 32px;
+    list-style: none;
+}
+.landing-page .nav-menu a {
+    text-decoration: none;
+    color: var(--text-dark);
+    font-weight: 500;
+    transition: color 0.2s;
+}
+.landing-page .nav-menu a:hover {
+    color: var(--primary);
+}
+.landing-page .nav-buttons {
+    display: flex;
+    gap: 12px;
+}
+.landing-page .menu-toggle {
+    display: none;
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+.landing-page .menu-toggle span {
+    display: block;
+    width: 25px;
+    height: 3px;
+    background: var(--text-dark);
+    margin: 5px 0;
+    transition: 0.3s;
+}
+
+/* ---- Hero ---- */
+.landing-page .hero {
+    padding: 140px 0 80px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    position: relative;
+    overflow: hidden;
+}
+.landing-page .hero::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -10%;
+    width: 500px;
+    height: 500px;
+    background: rgba(255,255,255,0.1);
+    border-radius: 50%;
+}
+.landing-page .hero .container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+    align-items: center;
+    position: relative;
+    z-index: 1;
+}
+.landing-page .hero-title {
+    font-size: 52px;
+    font-weight: 800;
+    line-height: 1.2;
+    margin-bottom: 24px;
+}
+.landing-page .hero-title span {
+    background: linear-gradient(120deg, #ffd89b, #19547b);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+.landing-page .hero-subtitle {
+    font-size: 18px;
+    opacity: 0.95;
+    margin-bottom: 32px;
+    line-height: 1.6;
+}
+.landing-page .hero-stats {
+    display: flex;
+    gap: 32px;
+    margin-bottom: 32px;
+}
+.landing-page .stat-number {
+    font-size: 28px;
+    font-weight: 700;
+}
+.landing-page .stat-label {
+    font-size: 14px;
+    opacity: 0.8;
+}
+.landing-page .hero-buttons {
+    display: flex;
+    gap: 16px;
+}
+.landing-page .hero-buttons .btn-primary {
+    background: white;
+    color: var(--primary);
+}
+.landing-page .hero-buttons .btn-primary:hover {
+    background: rgba(255,255,255,0.9);
+}
+.landing-page .hero-buttons .btn-outline {
+    border-color: white;
+    color: white;
+}
+.landing-page .hero-buttons .btn-outline:hover {
+    background: rgba(255,255,255,0.1);
+}
+.landing-page .mock-phone {
+    width: 280px;
+    height: 560px;
+    background: white;
+    border-radius: 40px;
+    padding: 12px;
+    box-shadow: 0 30px 60px rgba(0,0,0,0.3);
+    margin: 0 auto;
+}
+.landing-page .mock-phone-content {
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    border-radius: 30px;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    color: white;
+    font-size: 24px;
+    font-weight: bold;
+}
+.landing-page .mock-phone-content i {
+    font-size: 48px;
+}
+
+/* ---- Features ---- */
+.landing-page .features {
+    padding: 80px 0;
+    background: var(--white);
+}
+.landing-page .section-header {
+    text-align: center;
+    margin-bottom: 48px;
+}
+.landing-page .section-header h2 {
+    font-size: 36px;
+    margin-bottom: 16px;
+}
+.landing-page .section-header p {
+    font-size: 18px;
+    color: var(--text-gray);
+    max-width: 600px;
+    margin: 0 auto;
+}
+.landing-page .features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+}
+.landing-page .feature-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 32px;
+    text-align: center;
+    transition: all 0.3s;
+}
+.landing-page .feature-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-lg);
+    border-color: var(--primary-light);
+}
+.landing-page .feature-icon {
+    width: 60px;
+    height: 60px;
+    background: linear-gradient(135deg, var(--primary-light), var(--primary));
+    border-radius: var(--radius-md);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+    font-size: 24px;
+    color: white;
+}
+.landing-page .feature-card h3 {
+    margin-bottom: 12px;
+}
+.landing-page .feature-card p {
+    color: var(--text-gray);
+    font-size: 14px;
+}
+
+/* ---- Pricing ---- */
+.landing-page .pricing {
+    padding: 80px 0;
+    background: var(--bg-main);
+}
+.landing-page .pricing-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+}
+.landing-page .pricing-card {
+    background: var(--white);
+    border: 2px solid var(--border);
+    border-radius: var(--radius-xl);
+    padding: 32px;
+    transition: all 0.3s;
+    position: relative;
+}
+.landing-page .pricing-card.featured {
+    border-color: var(--primary);
+    transform: scale(1.05);
+    box-shadow: var(--shadow-xl);
+}
+.landing-page .pricing-badge {
+    position: absolute;
+    top: -12px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--primary);
+    color: white;
+    padding: 4px 16px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+}
+.landing-page .pricing-card h3 {
+    font-size: 24px;
+    margin-bottom: 16px;
+}
+.landing-page .price {
+    font-size: 36px;
+    font-weight: 800;
+    color: var(--primary);
+    margin-bottom: 24px;
+}
+.landing-page .price span {
+    font-size: 16px;
+    font-weight: normal;
+    color: var(--text-gray);
+}
+.landing-page .pricing-features {
+    list-style: none;
+    margin: 24px 0;
+}
+.landing-page .pricing-features li {
+    padding: 8px 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 14px;
+}
+.landing-page .pricing-features i {
+    width: 20px;
+    color: var(--success);
+}
+.landing-page .pricing-features .disabled {
+    opacity: 0.5;
+}
+.landing-page .pricing-features .disabled i {
+    color: var(--text-light);
+}
+.landing-page .pricing-card .btn {
+    width: 100%;
+}
+
+/* ---- Testimonials ---- */
+.landing-page .testimonials {
+    padding: 80px 0;
+    background: var(--white);
+}
+.landing-page .testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+}
+.landing-page .testimonial-card {
+    background: var(--bg-main);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 32px;
+    transition: all 0.3s;
+}
+.landing-page .testimonial-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-md);
+}
+.landing-page .rating {
+    color: var(--secondary);
+    margin-bottom: 16px;
+}
+.landing-page .testimonial-text {
+    font-style: italic;
+    margin-bottom: 20px;
+    color: var(--text-gray);
+    line-height: 1.6;
+}
+.landing-page .testimonial-author {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+}
+.landing-page .author-avatar {
+    width: 48px;
+    height: 48px;
+    background: linear-gradient(135deg, var(--primary-light), var(--primary));
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+}
+.landing-page .author-name {
+    font-weight: 600;
+    margin-bottom: 4px;
+}
+.landing-page .author-title {
+    font-size: 12px;
+    color: var(--text-gray);
+}
+
+/* ---- CTA ---- */
+.landing-page .cta {
+    padding: 80px 0;
+    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+    color: white;
+    text-align: center;
+}
+.landing-page .cta h2 {
+    font-size: 36px;
+    margin-bottom: 20px;
+}
+.landing-page .cta p {
+    margin-bottom: 30px;
+    opacity: 0.9;
+    font-size: 18px;
+}
+.landing-page .cta .btn-primary {
+    background: white;
+    color: var(--primary);
+    font-size: 16px;
+    padding: 14px 32px;
+}
+.landing-page .cta .btn-primary:hover {
+    background: rgba(255,255,255,0.9);
+    transform: translateY(-2px);
+}
+
+/* ---- Footer ---- */
+.landing-page .footer {
+    background: var(--bg-dark);
+    color: white;
+    padding: 60px 0 30px;
+}
+.landing-page .footer-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 40px;
+    margin-bottom: 40px;
+}
+.landing-page .footer-col .logo {
+    color: white;
+    margin-bottom: 16px;
+}
+.landing-page .footer-col p {
+    color: rgba(255,255,255,0.7);
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+.landing-page .social-links {
+    display: flex;
+    gap: 12px;
+}
+.landing-page .social-links a {
+    width: 36px;
+    height: 36px;
+    background: rgba(255,255,255,0.1);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+}
+.landing-page .social-links a:hover {
+    background: var(--primary);
+    transform: translateY(-3px);
+}
+.landing-page .footer-col h4 {
+    margin-bottom: 20px;
+    font-size: 16px;
+}
+.landing-page .footer-col ul {
+    list-style: none;
+}
+.landing-page .footer-col ul li {
+    margin-bottom: 12px;
+}
+.landing-page .footer-col ul li a {
+    color: rgba(255,255,255,0.7);
+    font-size: 14px;
+    transition: color 0.2s;
+}
+.landing-page .footer-col ul li a:hover {
+    color: white;
+}
+.landing-page .footer-bottom {
+    text-align: center;
+    padding-top: 30px;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    color: rgba(255,255,255,0.5);
+    font-size: 14px;
+}
+
+/* ---- Responsive ---- */
+@media (max-width: 1024px) {
+    .landing-page .hero-title {
+        font-size: 42px;
+    }
+    .landing-page .hero .container {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+    .landing-page .hero-stats {
+        justify-content: center;
+    }
+    .landing-page .hero-buttons {
+        justify-content: center;
+    }
+    .landing-page .hero-image {
+        order: -1;
+    }
+    .landing-page .pricing-card.featured {
+        transform: scale(1);
+    }
+}
+
+@media (max-width: 768px) {
+    .landing-page .nav-menu {
+        display: none;
+        position: fixed;
+        top: 70px;
+        left: 0;
+        right: 0;
+        background: var(--white);
+        flex-direction: column;
+        padding: 20px;
+        box-shadow: var(--shadow-md);
+        gap: 0;
+    }
+    .landing-page .nav-menu.active {
+        display: flex;
+    }
+    .landing-page .nav-menu a {
+        padding: 12px 0;
+        border-bottom: 1px solid var(--border);
+    }
+    .landing-page .nav-buttons {
+        display: none;
+    }
+    .landing-page .nav-buttons.active {
+        display: flex;
+        flex-direction: column;
+        position: fixed;
+        top: 270px;
+        left: 0;
+        right: 0;
+        background: var(--white);
+        padding: 20px;
+        box-shadow: var(--shadow-md);
+    }
+    .landing-page .menu-toggle {
+        display: block;
+    }
+    .landing-page .hero-title {
+        font-size: 32px;
+    }
+    .landing-page .hero-subtitle {
+        font-size: 16px;
+    }
+    .landing-page .hero-stats {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+    .landing-page .section-header h2 {
+        font-size: 28px;
+    }
+    .landing-page .section-header p {
+        font-size: 16px;
+    }
+    .landing-page .features-grid,
+    .landing-page .pricing-grid,
+    .landing-page .testimonials-grid {
+        grid-template-columns: 1fr;
+    }
+    .landing-page .footer-grid {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+    .landing-page .social-links {
+        justify-content: center;
+    }
+}
+/* ============================================================
+   PHẦN NÂNG CẤP THÊM (DÁN VÀO CUỐI FILE)
+   ============================================================ */
+
+/* 1. Giúp chữ sắc nét hơn trên mọi trình duyệt */
+.landing-page {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* 2. Hiệu ứng Hover mượt mà hơn cho tất cả các card */
+.landing-page .feature-card, 
+.landing-page .testimonial-card, 
+.landing-page .pricing-card {
+    transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1) !important;
+}
+
+.landing-page .feature-card:hover, 
+.landing-page .testimonial-card:hover {
+    transform: translateY(-8px) !important;
+    box-shadow: 0 15px 30px rgba(0,0,0,0.1) !important;
+}
+
+/* 3. Làm nổi bật nút bấm (CTA) */
+.landing-page .btn {
+    transition: all 0.3s ease !important;
+}
+
+.landing-page .btn:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.1);
+}
+
+/* 4. Tăng độ sâu cho Hero Section */
+.landing-page .hero-title {
+    text-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+/* 5. Làm cho Navbar khi cuộn trông chuyên nghiệp hơn */
+.landing-page .navbar.scrolled {
+    background: rgba(255, 255, 255, 0.98) !important;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.08) !important;
+}
+
+/* 6. Footer dễ đọc hơn */
+.landing-page .footer {
+    background: #0f172a !important; /* Màu tối giúp chữ trắng nổi bật */
+}
